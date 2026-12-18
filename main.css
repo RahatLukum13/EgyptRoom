@@ -1,0 +1,463 @@
+@font-face {
+  font-family: "Unbounded";
+  src:
+    url("Unbounded-VariableFont_wght.ttf") format("truetype");
+    font-display: swap; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+ }
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Unbounded', 'Roboto', system-ui, sans-serif;
+    background-color: #1a140e;
+    color: #f5f0e6;
+    overflow-x: hidden;
+}
+
+main {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+article.first_article,
+article.fourth_article {
+    align-items: center;
+    justify-content: center;
+}
+
+article {
+    width: 100vw;
+    height: auto;
+    min-height: 100vh;
+    aspect-ratio: 16/9;
+    scroll-snap-align: start;
+    margin-bottom: 20px;
+    position: relative;
+    overflow-y: hidden;
+    text-align: center;
+    display: flex;
+    isolation: isolate;
+}
+
+.fifth_article {
+    margin: 0;
+}
+
+.background-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    margin: auto;
+    z-index: -2;
+    filter: brightness(0.85) saturate(1.05);
+    transition: filter 0.4s ease;
+}
+
+.box_container {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+    z-index: 2;
+    animation: fadeUp 0.9s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.box_container h1,
+.box_container h2,
+.box_container p {
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+
+h1 {
+    font-size: clamp(2.4rem, 5.2vw, 6rem);
+    font-weight: 500;
+    line-height: 1.05;
+}
+
+h2 {
+    font-size: clamp(2.4rem, 5.2vw, 6rem);
+    font-weight: 500;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 1.4vw;
+}
+
+p {
+    font-size: clamp(1rem, 2.5vw, 2.8rem);
+    line-height: 1.1;
+    font-weight: 300;
+    margin: auto;
+}
+
+.first_article {
+    aspect-ratio: 16 / 10.5;
+}
+
+.first_article .box_container {
+    width: 85%;
+    max-width: 1200px;
+    text-align: center;
+}
+
+.first_article .box_container p {
+    margin: 7vw auto 0;
+    max-width: 900px;
+    padding: 0.8vw 0.7vw;
+    border-radius: 999px;
+    display: inline-block;
+}
+
+.second_article {
+    aspect-ratio: 16 / 11;
+}
+
+.second_article .box_container {
+    width: 62%;
+    max-width: 900px;
+    margin-left: 33%;
+    top: 0;
+    padding: 7vw 2.2vw;
+}
+
+.second_article .box_container h2 {
+    margin-bottom: 1.2vw;
+}
+
+.second_article .box_container p {
+    margin: 0;
+}
+
+article.third_article, article.fifth_article {
+    overflow-y: scroll;
+}
+
+.third_article .box_container,
+.fifth_article .box_container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    margin: auto 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    animation: none;
+}
+
+.third_article .background-image,
+.fifth_article .background-image {
+    filter: brightness(0.95) saturate(1.05);
+    object-fit: contain;
+    width: 100%;
+    height: auto;
+    margin: auto 0;
+}
+
+.third_article .box_container img,
+.fifth_article .box_container img {
+    position: absolute;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    cursor: pointer;
+    transition:
+        transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4)
+        filter 0.25s ease;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    user-select: none;
+    -webkit-user-drag: none;
+    z-index: 3;
+    transform-origin: center center;
+    transition:
+        transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4),
+        filter 0.25s ease;
+}
+
+
+/* Левая колонна: две таблички */
+.third_article .box_container img:nth-child(22)  { width: 6vw;  top: 20%;  left: 1.5%; }
+.third_article .box_container img:nth-child(23)  { width: 5vw;  top: 32%;  left: 1%; }
+
+/* Полка: папирус и фрагменты */
+.third_article .box_container img:nth-child(3)  { width: 4vw;  top: 36%;  left: 35.5%; }
+.third_article .box_container img:nth-child(14)  { width: 2.5vw;  top: 42.5%;  left: 30%; }
+.third_article .box_container img:nth-child(2)  { width: 7.3vw;  top: 49%;  left: 32.5%; }
+
+/* Настенные фрески */
+.third_article .box_container img:nth-child(20)  { width: 8vw;  top: 26%;  left: 43%; }
+.third_article .box_container img:nth-child(21)  { width: 8vw;  top: 26%;  left: 70%; }
+
+/* Центральный столик */
+.third_article .box_container img:nth-child(8)  { width: 3.7vw;  top: 66.2%;  left: 38.4%; }
+.third_article .box_container img:nth-child(15)  { width: 3.7vw;  top: 51%;  left: 45.8%; }
+.third_article .box_container img:nth-child(1) { width: 3.3vw;  top: 62.5%;  left: 51.5%;  transform: rotate(75deg); }
+.third_article .box_container img:nth-child(6) { width: 3.7vw;  top: 62%;  left: 58%;  transform: rotate(-75deg); }
+
+/* Передний круглый столик (Сенет) */
+.third_article .box_container img:nth-child(12) { width: 12vw;  top: 78%;  left: 25%; }
+.third_article .box_container img:nth-child(7) { width: 1.5vw;  top: 73%;  left: 30%; transform: rotate(80deg); z-index: 4;  padding: 1vw; box-sizing: content-box;}
+
+/* Левый столик */
+.third_article .box_container img:nth-child(16) { width: 5.3vw;  top: 65.2%;  left: 0.8%; }
+.third_article .box_container img:nth-child(11) { width: 4vw;  top: 54%;  left: 5%; }
+.third_article .box_container img:nth-child(13) { width: 1.2vw;  top: 65%;  left: 8%; transform: rotate(80deg); }
+.third_article .box_container img:nth-child(10) { width: 5vw;  top: 48.3%;  left: 12%; }
+
+/* Кровать / подголовник */
+.third_article .box_container img:nth-child(9) { width: 5.5vw;  top: 55.5%;  left: 93.5%; }
+
+/* Сандалии на ковре */
+.third_article .box_container img:nth-child(17) { width: 6.4vw;  top: 82%;  left: 78%; }
+
+/* Платье на вешалке */
+.third_article .box_container img:nth-child(4) { width: 7.3vw;  top: 45%;  left: 57%; }
+
+/* Правый комод */
+.third_article .box_container img:nth-child(5) { width: 4.1vw;  top: 47%;  left: 70.2%; }
+.third_article .box_container img:nth-child(18) { width: 1.7vw;  top: 45%;  left: 75%; }
+.third_article .box_container img:nth-child(19) { width: 1.3vw;  top: 49%;  left: 77.2%; transform: rotate(75deg); }
+
+
+
+/* Статуя Антиноя — главный объект у левой колонны */
+.fifth_article .box_container img:nth-child(1){
+    width: 10vw;
+    top: 35%;
+    left: 18%;
+    z-index: 5;
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.65));
+}
+/* Левая колонна и стол */
+.fifth_article .box_container img:nth-child(2) { width: 6.3vw;  top: 27%;  left: 0.8%; }
+.fifth_article .box_container img:nth-child(3) { width: 4.5vw;  top: 55.5%;  left: 5%; }
+
+/* Сфинксы — на стене */
+.fifth_article .box_container img:nth-child(4) { width: 8vw;    bottom: 60%;  left: 67.3%; }
+.fifth_article .box_container img:nth-child(5) { width: 7.2vw;  bottom: 60%;  left: 76.2%; }
+
+/* Центральный столик */
+.fifth_article .box_container img:nth-child(6) { width: 5vw;    top: 66%;    left: 39%;  }
+.fifth_article .box_container img:nth-child(18){ width: 4.8vw;  top: 60.6%;  left: 49%; }
+.fifth_article .box_container img:nth-child(19){ width: 2.8vw;  top: 56.6%;  left: 58%; }
+.fifth_article .box_container img:nth-child(20){ width: 2.8vw;  top: 56.6%;  left: 62%; }
+
+/* Пирамиды */
+.fifth_article .box_container img:nth-child(12){ width: 3.7vw;  bottom: 51.9%;  left: 32.6%; } 
+.fifth_article .box_container img:nth-child(7) { width: 3vw;    bottom: 51.9%;  left: 36.7%; }
+.fifth_article .box_container img:nth-child(9) { width: 4.2vw;  bottom: 45.2%;  left: 30%; }
+.fifth_article .box_container img:nth-child(11){ width: 4vw;  bottom: 45.2%;  left: 35%; }
+.fifth_article .box_container img:nth-child(8) { width: 3.8vw;  bottom: 38.5%;  left: 30%; }
+.fifth_article .box_container img:nth-child(10){ width: 4.3vw;  bottom: 38.5%;  left: 35%; }
+
+/* Центральная стена */
+.fifth_article .box_container img:nth-child(13){ width: 5.7vw;  bottom: 60%;  left: 44.7%; }
+
+/* Книги на полке */
+.fifth_article .box_container img:nth-child(15){ width: 2.1vw;  bottom: 51.9%;  left: 30%; }
+.fifth_article .box_container img:nth-child(16){ width: 2.1vw;  bottom: 58.5%;  left: 33.8%; }
+.fifth_article .box_container img:nth-child(14){ width: 2.1vw;  bottom: 58.5%;  left: 37.6% }
+
+/* Павлин — на правой стене */
+.fifth_article .box_container img:nth-child(17){ width: 6.5vw;  bottom: 62%;  left: 86%; }
+
+
+/* Assassin's Creed Origins */
+.fifth_article .box_container img:nth-child(21){ width: 2.1vw;  bottom: 58.5%;  left: 30%; }
+
+
+
+
+.third_article .box_container img:hover,
+.fifth_article .box_container img:hover {
+    transform: rotate(0deg) scale(1.2);
+    filter: 
+        drop-shadow(0 12px 18px rgba(0, 0, 0, 0.7))
+        brightness(1.1)
+        drop-shadow(0 0 10px rgba(255, 215, 120, 0.65));
+    z-index: 20;
+}
+
+.fourth_article .box_container {
+    width: 62%;
+    max-width: 1000px;
+    padding: 2.5vw 2vw;
+}
+
+.fourth_article .box_container p {
+    font-size: clamp(1rem, 2.5vw, 3rem);
+    font-weight: 500;
+}
+
+
+
+
+.modal-overlay {
+    font-size: clamp(15px, 1.4vw, 22px);
+    line-height: 1.2;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 10, 4, 0.75);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0s 0.25s;
+    z-index: 999;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.25s ease, visibility 0s 0s;
+}
+
+.modal-card {
+    position: relative;
+    background: #ffffff;
+    width: min(1100px, 75vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 8px;
+    padding: 36px 40px 32px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    transform: scale(0.94);
+    transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    color: #111;
+}
+
+.modal-overlay.active .modal-card {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    font-size: 32px;
+    line-height: 1;
+    color: #555;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s;
+    z-index: 2;
+}
+.modal-close:hover {
+    background: #f0e6d6;
+    color: #000;
+}
+
+.modal-content {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.modal-text {
+    flex: 1 1 0;
+    min-width: 0;
+    height: fit-content;
+    font-weight: 300;
+    text-align: center;
+    white-space: pre-line;
+    padding: 0;
+    margin: 0;
+}
+
+.modal-text strong,
+.modal-text b {
+    font-weight: 500;
+}
+
+.modal-image-wrap {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    min-width: 0;
+    max-width: 42%;
+}
+
+.modal-image {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    max-height: 18vw;
+    object-fit: contain;
+    display: block;
+}
+
+
+
+.modal-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-top: 8px;
+}
+
+.modal-bottom-images {
+    flex: 1 1 55%;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-extra-image {
+    width: 100%;
+    height: auto;
+    max-height: 20vw;
+    object-fit: contain;
+    display: block;
+}
+
+.modal-dating {
+    flex: 0 0 38%;
+    text-align: center;
+    align-self: center;
+}
+
+.modal-dating-title {
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.modal-dating-text {
+    font-weight: 300;
+}
