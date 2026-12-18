@@ -118,6 +118,8 @@ p {
     width: 85%;
     max-width: 1200px;
     text-align: center;
+    max-height: calc(100vw * 10.5 / 16);
+    margin-top: max(0px, calc((100vh - 100vw * 10.5 / 16) / 2));
 }
 
 .first_article .box_container p {
@@ -135,6 +137,8 @@ p {
 .second_article .box_container {
     width: 62%;
     max-width: 900px;
+    max-height: calc(100vw * 11 / 16);
+    margin-top: max(0px, calc((100vh - 100vw * 11 / 16) / 2));
     margin-left: 33%;
     top: 0;
     padding: 7vw 2.2vw;
@@ -157,7 +161,7 @@ article.third_article, article.fifth_article {
     position: absolute;
     inset: 0;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    height: calc(100vw * 9 / 16);
     padding: 0;
     margin: auto 0;
     background: transparent;
@@ -304,6 +308,8 @@ article.third_article, article.fifth_article {
     width: 62%;
     max-width: 1000px;
     padding: 2.5vw 2vw;
+    max-height: calc(100vw * 9 / 16);
+    margin-top: max(0px, calc((100vh - 100vw * 9 / 16) / 2));
 }
 
 .fourth_article .box_container p {
